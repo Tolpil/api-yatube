@@ -1,3 +1,1 @@
-from django.shortcuts import render
-
-# Create your views here.
+"""ViewSets приложения api будут добавлены на следующих этапах."""
