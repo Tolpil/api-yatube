@@ -4,6 +4,10 @@ from rest_framework.exceptions import PermissionDenied
 
 from posts.models import Group, Post
 
+from .constants import (
+    PERMISSION_DENIED_DELETE,
+    PERMISSION_DENIED_UPDATE,
+)
 from .serializers import (
     CommentSerializer,
     GroupSerializer,
@@ -33,12 +37,12 @@ class PostViewSet(viewsets.ModelViewSet):
 
     def perform_update(self, serializer):
         if serializer.instance.author != self.request.user:
-            raise PermissionDenied('Изменение чужого контента запрещено!')
+            raise PermissionDenied(PERMISSION_DENIED_UPDATE)
         serializer.save()
 
     def perform_destroy(self, instance):
         if instance.author != self.request.user:
-            raise PermissionDenied('Удаление чужого контента запрещено!')
+            raise PermissionDenied(PERMISSION_DENIED_DELETE)
         instance.delete()
 
 
@@ -57,10 +61,10 @@ class CommentViewSet(viewsets.ModelViewSet):
 
     def perform_update(self, serializer):
         if serializer.instance.author != self.request.user:
-            raise PermissionDenied('Изменение чужого контента запрещено!')
+            raise PermissionDenied(PERMISSION_DENIED_UPDATE)
         serializer.save()
 
     def perform_destroy(self, instance):
         if instance.author != self.request.user:
-            raise PermissionDenied('Удаление чужого контента запрещено!')
+            raise PermissionDenied(PERMISSION_DENIED_DELETE)
         instance.delete()

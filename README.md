@@ -102,3 +102,8 @@ pytest
 ```bash
 flake8
 ```
+
+## Автор
+
+- GitHub: [@Tolpil](https://github.com/Tolpil)
+- Репозиторий проекта: [api-yatube](https://github.com/Tolpil/api-yatube)
